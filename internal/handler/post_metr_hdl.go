@@ -34,8 +34,8 @@ func (me *TPostMetrHandler) ServeHTTP(ioWR http.ResponseWriter, ioReq *http.Requ
 	/////////////////////////////////
 	// 1.Parse Request
 	var loErr myerr.TErr
-	var loUrlPars model.TURLObj
-	loUrlPars, loErr = ParseRequest01(ioWR, ioReq)
+	var loURLPars model.TURLObj
+	loURLPars, loErr = ParseRequest01(ioWR, ioReq)
 	if loErr.Code != 0 {
 		//loErr100 := fmt.Errorf("%v %s", errPars.Code, errPars.Text)
 		loErr100 := fmt.Errorf("%s", loErr.Text)
@@ -43,15 +43,15 @@ func (me *TPostMetrHandler) ServeHTTP(ioWR http.ResponseWriter, ioReq *http.Requ
 		//return
 	} else {
 		fmt.Printf("\n Oper=%s Name=%s Val=%v",
-			loUrlPars.Operation,
-			loUrlPars.Name,
-			loUrlPars.Value)
+			loURLPars.Operation,
+			loURLPars.Name,
+			loURLPars.Value)
 	}
 
 	/////////////////////////////////
 	// 2.Business-logic
 	if loErr.Code == 0 {
-		lvSumStr, err := me.Usecase.Run(loUrlPars)
+		lvSumStr, err := me.Usecase.Run(loURLPars)
 		if err != nil {
 			loErr.Code = http.StatusInternalServerError
 			loErr.Text = "b logic error"

@@ -59,7 +59,7 @@ func (me *TServer) Start() {
 	me.Stop(loHTTPSrv)
 }
 
-func (me *TServer) Stop(ioHttpSrv *http.Server) {
+func (me *TServer) Stop(ioHTTPSrv *http.Server) {
 	//const lcOper = "TServer.Stop()"
 	//fmt.Printf("\n%s", lcOper)
 
@@ -72,7 +72,7 @@ func (me *TServer) Stop(ioHttpSrv *http.Server) {
 	loCtxShut, fCancelShut := context.WithTimeout(context.Background(), 5*time.Second)
 	defer fCancelShut()
 
-	errShut := ioHttpSrv.Shutdown(loCtxShut)
+	errShut := ioHTTPSrv.Shutdown(loCtxShut)
 	if errShut != nil {
 		fmt.Printf("\nShutdown failed: %v", errShut)
 		// можно вернуть err для обработки на уровне сервиса
