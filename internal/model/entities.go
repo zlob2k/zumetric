@@ -20,7 +20,7 @@ type TMemStorage struct {
 	Name  string
 	Value float64
 }
-type TUrlObj struct {
+type TURLObj struct {
 	Operation string //overwrite, add
 	Name      string
 	Value     float64

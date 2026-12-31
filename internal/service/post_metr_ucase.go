@@ -18,18 +18,18 @@ func NewPostMetrUseCase(ioRepo TRepo) *TPostMetrUseCase {
 	return &TPostMetrUseCase{Repo: ioRepo}
 }
 
-func (me *TPostMetrUseCase) Run(ioUrlPars model.TUrlObj) (evStr string, eoErr error) {
+func (me *TPostMetrUseCase) Run(ioURLPars model.TURLObj) (evStr string, eoErr error) {
 	//business-logic...
 
 	//const lcOper = "TPostMetrUseCase.Run()"
 	//fmt.Printf("\n%s", lcOper)
 
-	//ioUrlPars.Operation,  //counter
-	//ioUrlPars.Name,       //name
-	//ioUrlPars.Value)      //123
+	//ioURLPars.Operation,  //counter
+	//ioURLPars.Name,       //name
+	//ioURLPars.Value)      //123
 
 	me.Repo.Init()
-	lvSum := me.SaveMetric(ioUrlPars.Operation, ioUrlPars.Name, ioUrlPars.Value)
+	lvSum := me.SaveMetric(ioURLPars.Operation, ioURLPars.Name, ioURLPars.Value)
 	evStr = fmt.Sprint(lvSum)
 	return evStr, eoErr
 }
@@ -44,7 +44,7 @@ func (me *TPostMetrUseCase) SaveMetric(ivOper string, ivKey string, ivVal float6
 		//где-то должна быть проверка на тип int64
 		lvVal := int64(ivVal)
 		lvVal2, lvOk2 := me.Repo.Read(ivKey)
-		if lvOk2 == true {
+		if lvOk2 {                  //lvOk2 == true {
 			lvVal3 := int64(lvVal2)
 			lvVal3 = lvVal3 + lvVal
 			lvVal2 = float64(lvVal3)

@@ -35,7 +35,7 @@ func (me *TServer) Start() {
 
 	fmt.Printf("Start() ServerAddr = %s", me.ServerAddr)
 
-	loHttpSrv := &http.Server{
+	loHTTPSrv := &http.Server{
 		Addr:              me.ServerAddr,
 		Handler:           me.Router,
 		ReadTimeout:       10 * time.Second,
@@ -45,7 +45,7 @@ func (me *TServer) Start() {
 	}
 
 	go func() {
-		errListen := loHttpSrv.ListenAndServe()
+		errListen := loHTTPSrv.ListenAndServe()
 		if errListen != nil && errListen != http.ErrServerClosed {
 			fmt.Printf("\nServer error: %v", errListen)
 		}
@@ -56,7 +56,7 @@ func (me *TServer) Start() {
 	defer fCancelNotify()
 
 	<-loCtxNotify.Done()
-	me.Stop(loHttpSrv)
+	me.Stop(loHTTPSrv)
 }
 
 func (me *TServer) Stop(ioHttpSrv *http.Server) {

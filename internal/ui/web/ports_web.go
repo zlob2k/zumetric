@@ -11,7 +11,7 @@ type TUseCases struct {
 }
 
 type TPostMetrUseCase interface {
-	Run(ioUrlPars model.TUrlObj) (string, error)
+	Run(ioURLPars model.TURLObj) (string, error)
 }
 type TRepo interface {
 	Init()

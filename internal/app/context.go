@@ -14,7 +14,7 @@ import (
 type TContext struct {
 	ServerAddr string
 	Repo       TRepo
-	//Repo       db_pg.TRepoDB // внутри есть DBParam?
+	//Repo       dbpg.TRepoDB // внутри есть DBParam?
 	//Repo       mem.TStorage
 }
 
@@ -23,8 +23,8 @@ func NewContext() *TContext {
 	//fmt.Printf("\n%s", lcOper)
 	log.Println("Starting...")
 
-	//loRepo := TRepo(db_pg.NewRepo()) //test 2026-12-30  ok
-	//loRepo := db_pg.NewRepo() //test 2026-12-30  ok
+	//loRepo := TRepo(dbpg.NewRepo()) //test 2026-12-30  ok
+	//loRepo := dbpg.NewRepo() //test 2026-12-30  ok
 	loRepo := mem.NewRepo()
 	return &TContext{
 		ServerAddr: "127.0.0.1:8080",
@@ -55,7 +55,7 @@ func (me *TContext) UseCases() *web.TUseCases {
 }
 func (me *TContext) PostMetrUseCase(
 	//ioRepos *mem.TStorage,
-	//ioRepos *db_pg.TRepoDB,
+	//ioRepos *dbpg.TRepoDB,
 	ioRepos TRepo,
 ) *service.TPostMetrUseCase {
 	return service.NewPostMetrUseCase(ioRepos)
@@ -64,6 +64,6 @@ func (me *TContext) PostMetrUseCase(
 //	func (me *Context) GetLinksIdUseCase(repos *database.NoteRepo) *blog.GetLinksIdUseCase {
 //		return blog.NewGetLinksIdUseCase(repos)
 //	}
-//func (me *TContext) Repos() *db_pg.TRepoDB {
-//	return db_pg.NewRepo()
+//func (me *TContext) Repos() *dbpg.TRepoDB {
+//	return dbpg.NewRepo()
 //}

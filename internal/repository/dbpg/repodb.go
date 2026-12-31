@@ -1,8 +1,8 @@
-package db_pg
+package dbpg
 
 import "fmt"
 
-//internal/repository/db_pg/
+//internal/repository/dbpg/
 
 //Этот пакет содержит реализацию работы с базой данных, а также со внешними сервисами.
 //Важно, чтобы репозиторий не содержал бизнес-логику.

@@ -34,7 +34,7 @@ func (me *TPostMetrHandler) ServeHTTP(ioWR http.ResponseWriter, ioReq *http.Requ
 	/////////////////////////////////
 	// 1.Parse Request
 	var loErr myerr.TErr
-	var loUrlPars model.TUrlObj
+	var loUrlPars model.TURLObj
 	loUrlPars, loErr = ParseRequest01(ioWR, ioReq)
 	if loErr.Code != 0 {
 		//loErr100 := fmt.Errorf("%v %s", errPars.Code, errPars.Text)
@@ -73,7 +73,7 @@ func ParseRequest01(
 	ioWR http.ResponseWriter,
 	ioReq *http.Request,
 ) (
-	eoUrl model.TUrlObj,
+	eoURL model.TURLObj,
 	eoErr2 myerr.TErr,
 ) {
 	const lcOper = "ParseRequest01()"
@@ -107,12 +107,12 @@ func ParseRequest01(
 			if eoErr2.Code == 0 {
 				//Заполнить вых структуру
 				//eoUrl.Upd = lsPathParts[1] // update
-				eoUrl.Operation = lsPathParts[2] //counter
-				eoUrl.Name = lsPathParts[3]      //123
-				eoUrl.Value, _ = strconv.ParseFloat(lsPathParts[4], 64)
+				eoURL.Operation = lsPathParts[2] //counter
+				eoURL.Name = lsPathParts[3]      //123
+				eoURL.Value, _ = strconv.ParseFloat(lsPathParts[4], 64)
 			} else {
 				// Error.Clear result
-				eoUrl = (model.TUrlObj{})
+				eoURL = (model.TURLObj{})
 			}
 		}
 
@@ -122,11 +122,11 @@ func ParseRequest01(
 			eoErr2 = CheckHeader01(ioReq)
 			if eoErr2.Code != 0 {
 				// Error.Clear result
-				eoUrl = (model.TUrlObj{})
+				eoURL = (model.TURLObj{})
 			}
 		}
 	}
-	return eoUrl, eoErr2
+	return eoURL, eoErr2
 }
 func CheckHeader01(ioReq *http.Request) (eoErr2 myerr.TErr) {
 	lvContTyp := ioReq.Header.Get("Content-Type")
