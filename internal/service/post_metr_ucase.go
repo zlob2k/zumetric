@@ -3,7 +3,7 @@ package service
 import (
 	"fmt"
 
-	"github.com/zlob2k/zumetric/internal/model"
+	model "github.com/zlob2k/zumetric/internal/model"
 )
 
 //internal/service/

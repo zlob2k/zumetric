@@ -6,11 +6,10 @@ package model
 //C - constant  (LC,GC)
 //T - type
 //V - value     (lv local,GV global)
-//S - structure,slice (ls local, GS global)
-//M - map
+//S - structure,slice,map (ls local, GS global)
 //F - function
 //O - object
-//err
+
 
 const (
 	GCCounter = "counter"
@@ -26,3 +25,17 @@ type TUrlObj struct {
 	Name      string
 	Value     float64
 }
+// NOTE: Не усложняем пример, вводя иерархическую вложенность структур.
+// Органичиваясь плоской моделью.
+// Delta и Value объявлены через указатели,
+// что бы отличать значение "0", от не заданного значения
+// и соответственно не кодировать в структуру.
+/*
+type Metrics struct {
+	ID    string   `json:"id"`
+	MType string   `json:"type"`
+	Delta *int64   `json:"delta,omitempty"`
+	Value *float64 `json:"value,omitempty"`
+	Hash  string   `json:"hash,omitempty"`
+}
+*/
